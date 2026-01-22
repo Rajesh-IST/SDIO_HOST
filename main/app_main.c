@@ -191,7 +191,7 @@ esp_err_t slave_init(essl_handle_t* handle)
     ESP_LOGI(TAG, "Probe using SD 1-bit...");
     config.flags = SDMMC_HOST_FLAG_1BIT;
 #endif
-    config.input_delay_phase = SDMMC_DELAY_PHASE_3;
+   // config.input_delay_phase = SDMMC_DELAY_PHASE_3;
 
     // CRITICAL FIX: Force 400 kHz for reliable initialization
     // This overrides CONFIG_EXAMPLE_SDIO_HIGHSPEED settings
@@ -208,11 +208,11 @@ esp_err_t slave_init(essl_handle_t* handle)
        please make sure external pullups are connected to the bus in your
        real design.
     */
-    //slot_config.flags = SDMMC_SLOT_FLAG_INTERNAL_PULLUP;
+    slot_config.flags = SDMMC_SLOT_FLAG_INTERNAL_PULLUP;
 
     //Initialize all pins to avoid them floating
     //Set slot width to 4 to ignore other pin config on S3, which support at most 8 lines
-    slot_config.width = 4;
+    slot_config.width = 1;
 #ifdef CONFIG_SOC_SDMMC_USE_GPIO_MATRIX
     slot_config.clk = PIN_CLK;
     slot_config.cmd = PIN_CMD;
