@@ -345,12 +345,8 @@ esp_err_t slave_init(essl_handle_t* handle)
     }
     ESP_LOGI(TAG, "✓ ESSL driver initialized");
 
-    ESP_LOGI(TAG, "Step 7: Reading CIS information...");
-    ret = print_sdio_cis_information(card);
-    if (ret != ESP_OK) {
-        ESP_LOGE(TAG, "print_sdio_cis_information failed: 0x%x", ret);
-        return ret;
-    }
+   ESP_LOGI(TAG, "Step 7: Skipping CIS read (ESP32 SDIO slave)");
+
     
     ESP_LOGI(TAG, "========================================");
     ESP_LOGI(TAG, "  SDIO HOST INITIALIZATION COMPLETE!");
